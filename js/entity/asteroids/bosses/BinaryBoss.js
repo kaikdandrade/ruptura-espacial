@@ -194,6 +194,8 @@ class BinaryBoss extends BossAsteroid {
     this.reviveTimer = 0;
     const partner = this.partner;
     if (!partner || partner.dead) return;
+    partner.projectiles.push(...this.projectiles); // os tiros no ar continuam com o parceiro
+    this.projectiles = [];
     if (!state.boss || state.boss.dead) state.boss = partner;
     partner.reviveTimer = BinaryBoss.REVIVE_TIME;
     spawnFloatingText(partner.x, partner.y - partner.radius, "REVIVENDO!", ASTEROID_INFO.binary.color);

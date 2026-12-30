@@ -122,11 +122,14 @@ class HydraBoss extends BossAsteroid {
     ctx.restore();
   }
 
-  /** Quando um pedaço morre, o HUD passa a acompanhar outro pedaço vivo. */
+  /** Quando um pedaço morre, outro pedaço vivo herda os tiros no ar e, se preciso, o HUD. */
   onDestroyed() {
-    if (!state.boss || state.boss === this || state.boss.dead) {
-      state.boss = asteroids.find((a) => a instanceof HydraBoss && !a.dead && a !== this) ?? null;
+    const heir = asteroids.find((a) => a instanceof HydraBoss && !a.dead && a !== this) ?? null;
+    if (heir) {
+      heir.projectiles.push(...this.projectiles);
+      this.projectiles = [];
     }
+    if (!state.boss || state.boss === this || state.boss.dead) state.boss = heir;
   }
 }
 
